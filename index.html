@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محل فرصة</title>
+<meta name="description" content="سماعات وساعات ذكية وإكسسوارات موبايل بأسعار فرصة">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">فرصة</a>
+<nav class="links"><a href="#products">المنتجات</a><a href="#offer">العرض</a><a href="#how">إزاي تطلب</a><a href="#contact">تواصل معنا</a></nav>
+<button class="btn primary" id="cartbtn">السلة <b id="cartn">0</b></button>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<h1>كل إكسسوارات موبايلك<br>بسعر <em>فرصة</em></h1>
+<p class="lead">سماعات، ساعات ذكية، شواحن ومايكات. اختار اللي يعجبك وكلمنا على صفحة التيك توك.</p>
+<div class="actions"><a class="btn primary" href="#products">شوف المنتجات</a><a class="btn ghost tt" target="_blank" rel="noopener">تواصل معنا</a></div>
+<div class="stats"><div><b id="count"></b><span>منتج متاح</span></div><div><b id="min"></b><span>أقل سعر بالجنيه</span></div></div>
+</div>
+<div class="stage" id="stage"></div>
+</div></div>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+<section id="products"><div class="wrap">
+<h2>منتجاتنا</h2><p class="sub">دوس على أي منتج تشوفه أكبر.</p>
+<div class="tools"><div class="chips" id="chips"></div>
+<div class="search"><input id="q" type="search" placeholder="دور على منتج" aria-label="دور على منتج">
+<select id="sort" aria-label="الترتيب"><option value="">الترتيب العادي</option><option value="up">الأرخص الأول</option><option value="down">الأغلى الأول</option></select></div></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>مفيش منتج بالاسم ده. جرب كلمة تانية أو اسألنا على الصفحة.</p>
+</div></section>
+<section id="offer"><div class="wrap offer reveal">
+<div><h2>عرض السماعة والجراب</h2><p class="sub">خد الإيربودز ومعاها الجراب السيليكون بتاعها.</p><span class="price">350<small>جنيه للاتنين</small></span><button class="btn primary" data-id="buds-case">اطلب العرض</button></div>
+<img src="images/buds-case.jpg" alt="إيربودز برو مع جراب سيليكون" loading="lazy">
+</div></section>
+<section id="how"><div class="wrap">
+<h2>إزاي تطلب؟</h2><p class="sub">تلات خطوات بس.</p>
+<ol class="steps">
+<li class="reveal"><h3>املا السلة</h3><p>دوس "أضف للسلة" على كل منتج عاجبك.</p></li>
+<li class="reveal"><h3>انسخ الرسالة</h3><p>السلة بتعمل رسالة جاهزة بالمنتجات والإجمالي.</p></li>
+<li class="reveal"><h3>ابعتها لنا</h3><p>ابعت الرسالة على صفحتنا أو على الواتساب لو متاح.</p></li>
+</ol>
+</div></section>
+<div id="blocks"></div>
+<section id="contact"><div class="wrap contact reveal">
+<h2>للتواصل</h2>
+<p>رجاء التواصل مع صفحتنا على تيك توك <bdi>@forsa477</bdi> للطلب أو للاستفسار.</p>
+<div class="actions center"><a class="btn primary tt" target="_blank" rel="noopener">افتح صفحة فرصة</a></div>
+<div class="actions center" id="ways"></div>
+<p id="addr" hidden></p>
+</div></section>
+</main>
+<footer><div class="wrap">محل فرصة · الأسعار بالجنيه المصري وممكن تتغير، اتأكد من الصفحة قبل الطلب.</div></footer>
+<dialog id="cart" aria-label="سلة الطلبات"><div class="dbody">
+<h3>سلتك</h3><div id="items"></div><div class="price" id="total"></div>
+<div class="msg" id="cmsg"></div>
+<a class="btn primary" id="wa" target="_blank" rel="noopener" hidden>ابعت الطلب واتساب</a>
+<button class="btn ghost" id="ccopy">انسخ الطلب</button>
+<a class="btn ghost tt" target="_blank" rel="noopener">افتح صفحة التيك توك</a>
+<button class="btn ghost" id="cclose">كمّل تسوق</button>
+</div></dialog>
+<dialog id="dlg" aria-labelledby="dname"><img id="dimg" alt=""><div class="dbody">
+<h3 id="dname"></h3><p id="ddesc"></p><div class="price" id="dprice"></div>
+<button class="btn primary" id="dadd">أضف للسلة</button>
+<button class="btn ghost" id="share">انسخ اسم المنتج وسعره</button>
+<button class="btn ghost" id="close">إغلاق</button>
+</div></dialog>
+<script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>')</script>
+<script src="qr.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
