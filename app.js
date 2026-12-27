@@ -56,22 +56,64 @@ function open(id) {
   $('#share').textContent = 'انسخ اسم المنتج وسعره';
   $('#dlg').showModal();
 }
+const fees = Object.assign({ door: 125, post: 65 }, store.delivery);
+const form = $('#order');
+const picked = () => live.filter(p => cart[p.id] > 0);
+const goods = () => picked().reduce((t, p) => t + p.price * cart[p.id], 0);
 function drawCart() {
-  const rows = live.filter(p => cart[p.id] > 0);
-  const total = rows.reduce((t, p) => t + p.price * cart[p.id], 0);
+  const rows = picked(), ship = fees[form.elements.ship.value];
   $('#cartn').textContent = rows.reduce((t, p) => t + cart[p.id], 0);
   $('#items').innerHTML = rows.length ? rows.map(p => `<div class="line"><span>${esc(p.name)}</span>
-    <button data-qty="-1" data-p="${esc(p.id)}" aria-label="نقص">−</button><b>${cart[p.id]}</b>
-    <button data-qty="1" data-p="${esc(p.id)}" aria-label="زود">+</button></div>`).join('') : '<p>السلة فاضية.</p>';
-  $('#total').textContent = `${total} جنيه`;
-  const msg = rows.length ? 'السلام عليكم، عايز أطلب:\n' + rows.map(p => `• ${p.name}${p.badge ? ` (${p.badge})` : ''} × ${cart[p.id]} = ${p.price * cart[p.id]} جنيه`).join('\n') + `\nالإجمالي: ${total} جنيه` : '';
-  $('#cmsg').textContent = msg;
-  $('#cmsg').hidden = $('#ccopy').hidden = !rows.length;
-  const wa = waLink(contact.whatsapp);
-  $('#wa').hidden = !(wa && rows.length);
-  $('#wa').href = wa + '?text=' + encodeURIComponent(msg);
+    <button type="button" data-qty="-1" data-p="${esc(p.id)}" aria-label="نقص">−</button><b>${cart[p.id]}</b>
+    <button type="button" data-qty="1" data-p="${esc(p.id)}" aria-label="زود">+</button></div>`).join('') : '<p>السلة فاضية.</p>';
+  $('#fields').hidden = !rows.length;
+  $('#fdoor').textContent = fees.door + ' جنيه'; $('#fpost').textContent = fees.post + ' جنيه';
+  $('#sum').textContent = `المنتجات ${goods()} + التوصيل ${ship} جنيه`;
+  $('#total').textContent = `${goods() + ship} جنيه`;
   try { localStorage.setItem('forsaCart', JSON.stringify(cart)); } catch (e) {}
 }
+function orderText() {
+  const v = n => form.elements[n].value.trim(), mode = v('ship'), ship = fees[mode];
+  return ['طلب جديد من موقع فرصة',
+    ...picked().map(p => `• ${p.name}${p.badge ? ` (${p.badge})` : ''} × ${cart[p.id]} = ${p.price * cart[p.id]} جنيه`),
+    `الاستلام: ${mode === 'door' ? 'توصيل لحد الباب' : 'من مكتب بريد'} (${ship} جنيه)`,
+    `الإجمالي: ${goods() + ship} جنيه`, '',
+    `الاسم: ${v('customer')}`, `الموبايل: ${v('mobile')}`, `المحافظة: ${v('gov')} - ${v('city')}`,
+    `العنوان: ${v('address')}`, v('notes') ? `ملاحظات: ${v('notes')}` : ''].join('\n').trim();
+}
+function fallback(href, label) {
+  $('#fallback').href = href; $('#fallback').textContent = label; $('#fallback').hidden = false;
+}
+form.addEventListener('change', drawCart);
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (!picked().length) return;
+  $('#fallback').hidden = true;
+  const phone = digits(form.elements.mobile.value);
+  if (!/^(2)?01\d{9}$/.test(phone)) return $('#result').textContent = 'اكتب رقم موبايل صحيح من 11 رقم.';
+  const text = orderText();
+  if (e.submitter?.value !== 'mail') {
+    const url = waLink(contact.whatsapp) + '?text=' + encodeURIComponent(text);
+    location.href = url;
+    fallback(url, 'الواتساب مافتحش؟ دوس هنا');
+    $('#result').textContent = 'دوس "إرسال" في الواتساب عشان الطلب يوصلنا.';
+    return;
+  }
+  const btn = e.submitter; btn.disabled = true;
+  $('#result').textContent = 'بيتبعت...';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(contact.email), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'طلب جديد من موقع فرصة', الطلب: text }) });
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== 'true') throw new Error();
+    cart = {}; form.reset(); drawCart();
+    $('#result').textContent = 'طلبك وصل ✓ هنتواصل معاك للتأكيد.';
+  } catch (err) {
+    $('#result').textContent = 'الطلب ماتبعتش من الموقع.';
+    fallback(`mailto:${contact.email}?subject=${encodeURIComponent('طلب جديد')}&body=${encodeURIComponent(text)}`, 'ابعته من تطبيق الإيميل');
+  } finally { btn.disabled = false; }
+};
 function add(id, n) {
   cart[id] = Math.max(0, (cart[id] || 0) + n);
   drawCart();
@@ -87,9 +129,8 @@ document.addEventListener('click', e => {
   if (n && !n.disabled) { add(n.dataset.add, 1); n.textContent = 'اتضاف ✓'; setTimeout(() => n.textContent = 'أضف للسلة', 1200); }
   if (q) add(q.dataset.p, Number(q.dataset.qty));
 });
-$('#cartbtn').onclick = () => { $('#ccopy').textContent = 'انسخ الطلب'; drawCart(); $('#cart').showModal(); };
+$('#cartbtn').onclick = () => { $('#result').textContent = ''; $('#fallback').hidden = true; drawCart(); $('#cart').showModal(); };
 $('#cclose').onclick = () => $('#cart').close();
-$('#ccopy').onclick = () => copy($('#cmsg').textContent, $('#ccopy'));
 $('#dadd').onclick = () => { add(current.id, 1); $('#dlg').close(); };
 $('#share').onclick = () => copy(`${current.name} - ${current.price} جنيه`, $('#share'));
 

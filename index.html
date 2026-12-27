@@ -41,8 +41,8 @@
 <h2>إزاي تطلب؟</h2><p class="sub">تلات خطوات بس.</p>
 <ol class="steps">
 <li class="reveal"><h3>املا السلة</h3><p>دوس "أضف للسلة" على كل منتج عاجبك.</p></li>
-<li class="reveal"><h3>انسخ الرسالة</h3><p>السلة بتعمل رسالة جاهزة بالمنتجات والإجمالي.</p></li>
-<li class="reveal"><h3>ابعتها لنا</h3><p>ابعت الرسالة على صفحتنا أو على الواتساب لو متاح.</p></li>
+<li class="reveal"><h3>اكتب بياناتك</h3><p>افتح السلة واختار طريقة الاستلام واكتب بياناتك.</p></li>
+<li class="reveal"><h3>أكد الطلب</h3><p>ابعته على الواتساب، أو بالإيميل لو مفيش واتساب.</p></li>
 </ol>
 </div></section>
 <div id="blocks"></div>
@@ -55,14 +55,27 @@
 </div></section>
 </main>
 <footer><div class="wrap">محل فرصة · الأسعار بالجنيه المصري وممكن تتغير، اتأكد من الصفحة قبل الطلب.</div></footer>
-<dialog id="cart" aria-label="سلة الطلبات"><div class="dbody">
-<h3>سلتك</h3><div id="items"></div><div class="price" id="total"></div>
-<div class="msg" id="cmsg"></div>
-<a class="btn primary" id="wa" target="_blank" rel="noopener" hidden>ابعت الطلب واتساب</a>
-<button class="btn ghost" id="ccopy">انسخ الطلب</button>
-<a class="btn ghost tt" target="_blank" rel="noopener">افتح صفحة التيك توك</a>
-<button class="btn ghost" id="cclose">كمّل تسوق</button>
-</div></dialog>
+<dialog id="cart" aria-label="إتمام الطلب"><form class="dbody" id="order">
+<h3>إتمام الطلب</h3><div id="items"></div>
+<div id="fields">
+<fieldset class="ship"><legend>طريقة الاستلام</legend>
+<label><input type="radio" name="ship" value="door" checked><b>توصيل لحد الباب</b><span id="fdoor"></span></label>
+<label><input type="radio" name="ship" value="post"><b>استلام من مكتب بريد</b><span id="fpost"></span></label>
+</fieldset>
+<div class="two"><label class="f">الاسم بالكامل<input name="customer" required autocomplete="name"></label>
+<label class="f">رقم الموبايل<input name="mobile" required inputmode="tel" autocomplete="tel"></label></div>
+<div class="two"><label class="f">المحافظة<select name="gov"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option></select></label>
+<label class="f">المدينة<input name="city" required></label></div>
+<label class="f">العنوان بالتفصيل<textarea name="address" rows="2" required placeholder="الشارع، رقم العمارة، علامة مميزة"></textarea></label>
+<label class="f">ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
+<p class="sum" id="sum"></p><div class="price" id="total"></div>
+<button class="btn primary" value="wa">تأكيد الطلب على الواتساب</button>
+<button class="btn ghost" value="mail">مفيش واتساب؟ ابعته بالإيميل</button>
+</div>
+<p id="result" role="status"></p>
+<a class="btn ghost" id="fallback" target="_blank" rel="noopener" hidden></a>
+<button class="btn ghost" type="button" id="cclose">كمّل تسوق</button>
+</form></dialog>
 <dialog id="dlg" aria-labelledby="dname"><img id="dimg" alt=""><div class="dbody">
 <h3 id="dname"></h3><p id="ddesc"></p><div class="price" id="dprice"></div>
 <button class="btn primary" id="dadd">أضف للسلة</button>

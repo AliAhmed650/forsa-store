@@ -149,11 +149,12 @@ window.STORE = {
   ],
   "contact": {
     "phone": "",
-    "whatsapp": "",
+    "whatsapp": "01004598426",
     "address": "",
     "map": "",
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "email": "fahdshorab8@gmail.com"
   },
   "blocks": [
     {
@@ -164,5 +165,9 @@ window.STORE = {
       "qr": true,
       "image": ""
     }
-  ]
+  ],
+  "delivery": {
+    "door": 125,
+    "post": 65
+  }
 };

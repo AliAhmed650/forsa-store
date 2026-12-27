@@ -108,3 +108,13 @@ dialog img{width:100%;aspect-ratio:1;object-fit:cover}
 .line span{flex:1}.line button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
 #cart{overflow-y:auto}.msg{white-space:pre-line}
 [hidden]{display:none!important}
+.ship{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ship legend{font-weight:700;margin-bottom:6px}
+.ship label{border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;display:flex;flex-direction:column}
+.ship label:has(:checked){border-color:var(--gold);background:#ffb54718}
+.ship input{accent-color:var(--gold);align-self:flex-start}
+.ship span,.sum{color:var(--muted);font-size:14px}
+#fields{display:flex;flex-direction:column;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}
+.f input,.f select,.f textarea{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}

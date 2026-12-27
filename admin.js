@@ -74,15 +74,18 @@ $('#reset').onclick = () => {
   try { localStorage.removeItem(KEY); } catch (e) {}
   location.reload();
 };
-const fields = ['phone', 'whatsapp', 'address', 'map', 'facebook', 'instagram'];
+const fields = ['email', 'phone', 'whatsapp', 'address', 'map', 'facebook', 'instagram'];
 function fill() {
   fields.forEach(k => $('#' + k).value = store.contact[k] || '');
   $('#tiktok').value = store.tiktok;
+  const d = Object.assign({ door: 125, post: 65 }, store.delivery);
+  $('#door').value = d.door; $('#post').value = d.post;
 }
 $('#cform').onsubmit = e => {
   e.preventDefault();
   fields.forEach(k => store.contact[k] = $('#' + k).value.trim());
   store.tiktok = $('#tiktok').value.trim();
+  store.delivery = { door: Number($('#door').value), post: Number($('#post').value) };
   save('بيانات التواصل اتحفظت ✓');
 };
 let bedit = null, bimage = '';
