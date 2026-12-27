@@ -3,7 +3,6 @@ let store = window.STORE;
 if (location.search.includes('preview')) {
   try { store = JSON.parse(localStorage.getItem('forsaDraft')) || store; } catch (e) {}
 }
-const contact = store.contact || {};
 const all = store.products, live = all.filter(p => p.available);
 document.querySelectorAll('.tt').forEach(a => a.href = store.tiktok);
 $('#count').textContent = live.length;
@@ -56,8 +55,13 @@ function open(id) {
   $('#share').textContent = 'انسخ اسم المنتج وسعره';
   $('#dlg').showModal();
 }
-const fees = Object.assign({ door: 125, post: 65 }, store.delivery);
 const form = $('#order');
+let gov = '';
+try { gov = localStorage.getItem('forsaGov') || ''; } catch (e) {}
+if (!GOVS.includes(gov)) gov = '';
+let { contact, delivery: fees } = govData(store, gov);
+form.elements.gov.innerHTML = $('#cgov').innerHTML = govOptions();
+form.elements.gov.value = $('#cgov').value = gov;
 const picked = () => live.filter(p => cart[p.id] > 0);
 const goods = () => picked().reduce((t, p) => t + p.price * cart[p.id], 0);
 function drawCart() {
@@ -84,7 +88,16 @@ function orderText() {
 function fallback(href, label) {
   $('#fallback').href = href; $('#fallback').textContent = label; $('#fallback').hidden = false;
 }
-form.addEventListener('change', drawCart);
+function setGov(g) {
+  gov = g;
+  ({ contact, delivery: fees } = govData(store, gov));
+  form.elements.gov.value = $('#cgov').value = gov;
+  try { localStorage.setItem('forsaGov', gov); } catch (e) {}
+  $('#fallback').hidden = true;
+  drawContact(); drawCart();
+}
+form.addEventListener('change', e => e.target.name === 'gov' ? setGov(e.target.value) : drawCart());
+$('#cgov').onchange = e => setGov(e.target.value);
 form.onsubmit = async e => {
   e.preventDefault();
   if (!picked().length) return;
@@ -107,7 +120,7 @@ form.onsubmit = async e => {
       body: JSON.stringify({ _subject: 'طلب جديد من موقع فرصة', الطلب: text }) });
     const j = await r.json();
     if (!r.ok || String(j.success) !== 'true') throw new Error();
-    cart = {}; form.reset(); drawCart();
+    cart = {}; form.reset(); form.elements.gov.value = gov; drawCart();
     $('#result').textContent = 'طلبك وصل ✓ هنتواصل معاك للتأكيد.';
   } catch (err) {
     $('#result').textContent = 'الطلب ماتبعتش من الموقع.';
@@ -134,10 +147,12 @@ $('#cclose').onclick = () => $('#cart').close();
 $('#dadd').onclick = () => { add(current.id, 1); $('#dlg').close(); };
 $('#share').onclick = () => copy(`${current.name} - ${current.price} جنيه`, $('#share'));
 
-const ways = [['اتصل ' + contact.phone, digits(contact.phone) ? 'tel:' + digits(contact.phone) : ''], ['واتساب', waLink(contact.whatsapp)],
-  ['فيسبوك', safeUrl(contact.facebook)], ['إنستجرام', safeUrl(contact.instagram)], ['الموقع على الخريطة', safeUrl(contact.map)]];
-$('#ways').innerHTML = ways.filter(w => w[1]).map(w => `<a class="btn ghost" href="${esc(w[1])}" target="_blank" rel="noopener">${esc(w[0])}</a>`).join('');
-if (contact.address) { $('#addr').textContent = 'العنوان: ' + contact.address; $('#addr').hidden = false; }
+function drawContact() {
+  const ways = [['اتصل ' + contact.phone, digits(contact.phone) ? 'tel:' + digits(contact.phone) : ''], ['واتساب', waLink(contact.whatsapp)],
+    ['فيسبوك', safeUrl(contact.facebook)], ['إنستجرام', safeUrl(contact.instagram)], ['الموقع على الخريطة', safeUrl(contact.map)]];
+  $('#ways').innerHTML = ways.filter(w => w[1]).map(w => `<a class="btn ghost" href="${esc(w[1])}" target="_blank" rel="noopener">${esc(w[0])}</a>`).join('');
+  $('#addr').textContent = contact.address ? 'العنوان: ' + contact.address : ''; $('#addr').hidden = !contact.address;
+}
 $('#blocks').innerHTML = (store.blocks || []).map(b => {
   const link = safeUrl(b.link);
   const pic = b.qr && link ? `<img class="qr" src="${qrImage(link)}" alt="QR كود">` : b.image ? `<img src="${esc(b.image)}" alt="${esc(b.title)}">` : '';
@@ -150,5 +165,5 @@ $('#sort').addEventListener('change', render);
 $('#close').onclick = () => $('#dlg').close();
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
 if (!all.some(p => p.id === 'buds-case' && p.available && p.price === 350)) $('#offer').hidden = true;
-chips(); render(); drawCart();
+chips(); render(); drawContact(); drawCart();
 document.querySelectorAll('.reveal:not(.card)').forEach(watch);

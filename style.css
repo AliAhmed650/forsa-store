@@ -118,3 +118,5 @@ dialog img{width:100%;aspect-ratio:1;object-fit:cover}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}
 .f input,.f select,.f textarea{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+
+.mygov{max-width:320px;margin:18px auto}

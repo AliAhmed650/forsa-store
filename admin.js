@@ -2,7 +2,7 @@ const KEY = 'forsaDraft';
 const published = JSON.stringify(window.STORE);
 let store = JSON.parse(published), editing = null, image = '';
 try { store = JSON.parse(localStorage.getItem(KEY)) || store; } catch (e) {}
-const normalize = () => { store.contact = store.contact || {}; store.blocks = store.blocks || []; };
+const normalize = () => { store.contact = store.contact || {}; store.blocks = store.blocks || []; store.govs = store.govs || {}; };
 normalize();
 
 const say = t => $('#status').textContent = t;
@@ -80,6 +80,7 @@ function fill() {
   $('#tiktok').value = store.tiktok;
   const d = Object.assign({ door: 125, post: 65 }, store.delivery);
   $('#door').value = d.door; $('#post').value = d.post;
+  gfill();
 }
 $('#cform').onsubmit = e => {
   e.preventDefault();
@@ -87,6 +88,27 @@ $('#cform').onsubmit = e => {
   store.tiktok = $('#tiktok').value.trim();
   store.delivery = { door: Number($('#door').value), post: Number($('#post').value) };
   save('بيانات التواصل اتحفظت ✓');
+};
+const gfields = ['phone', 'whatsapp', 'email', 'door', 'post', 'address', 'map'];
+$('#ggov').innerHTML = govOptions();
+function gfill() {
+  const own = store.govs[$('#ggov').value] || {};
+  gfields.forEach(k => $('#g' + k).value = own[k] ?? '');
+  const done = Object.keys(store.govs);
+  $('#gsaved').textContent = done.length ? 'محافظات ليها بيانات خاصة: ' + done.join('، ') : 'كل المحافظات شغالة بالبيانات العامة.';
+}
+$('#ggov').onchange = gfill;
+$('#gform').onsubmit = e => {
+  e.preventDefault();
+  const g = $('#ggov').value, own = {};
+  gfields.forEach(k => { const v = $('#g' + k).value.trim(); if (v) own[k] = v; });
+  if (Object.keys(own).length) store.govs[g] = own; else delete store.govs[g];
+  gfill(); save(`بيانات ${g} اتحفظت ✓ دوس نشر عشان تظهر للناس.`);
+};
+$('#gremove').onclick = () => {
+  const g = $('#ggov').value;
+  if (!store.govs[g] || !confirm(`تمسح بيانات ${g}؟`)) return;
+  delete store.govs[g]; gfill(); save('اتمسحت. دوس نشر.');
 };
 let bedit = null, bimage = '';
 function bclear() { $('#bform').reset(); bedit = null; bimage = ''; $('#btitle').textContent = 'إضافة قسم جديد'; }

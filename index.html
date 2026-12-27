@@ -50,6 +50,7 @@
 <h2>للتواصل</h2>
 <p>رجاء التواصل مع صفحتنا على تيك توك <bdi>@forsa477</bdi> للطلب أو للاستفسار.</p>
 <div class="actions center"><a class="btn primary tt" target="_blank" rel="noopener">افتح صفحة فرصة</a></div>
+<label class="f mygov">اختار محافظتك<select id="cgov"></select></label>
 <div class="actions center" id="ways"></div>
 <p id="addr" hidden></p>
 </div></section>
@@ -64,7 +65,7 @@
 </fieldset>
 <div class="two"><label class="f">الاسم بالكامل<input name="customer" required autocomplete="name"></label>
 <label class="f">رقم الموبايل<input name="mobile" required inputmode="tel" autocomplete="tel"></label></div>
-<div class="two"><label class="f">المحافظة<select name="gov"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option></select></label>
+<div class="two"><label class="f">المحافظة<select name="gov" required></select></label>
 <label class="f">المدينة<input name="city" required></label></div>
 <label class="f">العنوان بالتفصيل<textarea name="address" rows="2" required placeholder="الشارع، رقم العمارة، علامة مميزة"></textarea></label>
 <label class="f">ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>

@@ -58,6 +58,20 @@ label.check{flex-direction:row;align-items:center;gap:8px}label.check input{widt
 <label>لينك تيك توك<input id="tiktok" type="url" required></label>
 <button class="btn primary">حفظ البيانات</button>
 </form>
+<form id="gform">
+<h3>بيانات كل محافظة</h3><p class="note">اختار المحافظة واكتب بياناتها. الخانة الفاضية بتاخد من "بيانات التواصل" العامة اللي فوق.</p>
+<label>المحافظة<select id="ggov" required></select></label>
+<label>رقم التليفون<input id="gphone" inputmode="tel"></label>
+<label>رقم الواتساب<input id="gwhatsapp" inputmode="tel"></label>
+<label>إيميل استلام الطلبات<input id="gemail" type="email"></label>
+<label>سعر التوصيل للباب<input id="gdoor" type="number" min="0"></label>
+<label>سعر الاستلام من البريد<input id="gpost" type="number" min="0"></label>
+<label>العنوان<input id="gaddress"></label>
+<label>لينك الخريطة<input id="gmap" type="url"></label>
+<button class="btn primary">حفظ بيانات المحافظة</button>
+<button class="btn ghost" type="button" id="gremove">امسح بيانات المحافظة دي</button>
+<p class="note" id="gsaved"></p>
+</form>
 <form id="bform">
 <h3 id="btitle">إضافة قسم جديد</h3><p class="note">QR كود، عرض، مواعيد الشغل، التوصيل، أي حاجة.</p>
 <label>العنوان<input id="bname" required></label>
